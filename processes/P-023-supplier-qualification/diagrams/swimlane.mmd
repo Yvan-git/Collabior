@@ -1,0 +1,24 @@
+%% RACI-aligned swimlane for P-023
+%% Mermaid does not yet render true swimlanes; using subgraphs as lanes.
+flowchart LR
+    subgraph Buyer[Category Buyer — R]
+      B1[Receive RFX-PACKAGE]
+      B2[Request self-assessment]
+      B3[Draft qualification report]
+    end
+    subgraph Manager[Category Manager — A]
+      M1[Confirm risk tier]
+      M2[Approve Tier 2/3]
+    end
+    subgraph Quality[Quality Lead — C]
+      Q1[Execute audit P-031]
+      Q2[Co-sign Tier 1]
+    end
+    subgraph Compliance[Compliance Officer — C]
+      C1[Validate deviations]
+    end
+    B1 --> B2 --> M1 --> B3
+    M1 --> Q1 --> B3
+    B3 --> M2
+    B3 --> Q2
+    B3 --> C1

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/rfx-package.schema.json",
+  "title": "RFX Package",
+  "description": "Contract between P-020 (Sourcing) and P-023 (Supplier Qualification).",
+  "type": "object",
+  "required": [
+    "rfx_id", "supplier", "commodities", "expected_annual_spend_eur",
+    "criticality", "sourcing_owner", "signed_off_at"
+  ],
+  "properties": {
+    "rfx_id":                   { "type": "string", "pattern": "^RFX-[0-9]{6}$" },
+    "supplier": {
+      "type": "object",
+      "required": ["legal_name", "registration_id", "country"],
+      "properties": {
+        "legal_name":      { "type": "string" },
+        "registration_id": { "type": "string" },
+        "country":         { "type": "string", "minLength": 2, "maxLength": 2 }
+      }
+    },
+    "commodities":              { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "expected_annual_spend_eur":{ "type": "number", "minimum": 0 },
+    "criticality":              { "enum": ["safety-critical", "business-critical", "standard"] },
+    "sole_source":              { "type": "boolean", "default": false },
+    "sourcing_owner":           { "type": "string" },
+    "signed_off_at":            { "type": "string", "format": "date-time" },
+    "attachments":              { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

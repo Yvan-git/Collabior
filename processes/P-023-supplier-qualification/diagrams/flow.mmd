@@ -1,0 +1,21 @@
+%% End-to-end flow for P-023 Supplier Qualification
+flowchart TD
+    A([Trigger: new supplier shortlisted<br/>or re-qualification due]) --> B[Receive RFX-PACKAGE from P-020]
+    B --> C[Request SUPPLIER-SELF-ASSESSMENT]
+    C --> D{Assessment received<br/>within 15 days?}
+    D -- No --> D1[Escalate to Category Manager]
+    D1 --> D2{Received within 30 days?}
+    D2 -- No --> X([Close: not qualified])
+    D2 -- Yes --> E
+    D -- Yes --> E[Risk tiering per D-001]
+    E --> F[Documentation review]
+    F --> G{Tier 1 or 2?}
+    G -- Yes --> H[Trigger audit via P-031]
+    G -- No --> I[Consolidate findings]
+    H --> I
+    I --> J[Draft QUALIFICATION-REPORT]
+    J --> K{Approval per D-002}
+    K -- Rejected --> L[Open CAPA] --> F
+    K -- Approved --> M[Emit APPROVED-SUPPLIER-RECORD to P-024]
+    M --> N[Emit ASL-UPDATE-REQUEST to P-030]
+    N --> O([Archive report])
